@@ -3,7 +3,7 @@ title: "GloVe: Global Vectors for Word Representation"
 linkTitle: "GloVe: Global Vectors for Word Representation"
 weight: 30
 ---
-The GloVe dataset consists of a set of pre-trained word vectors using the famous [GloVe unsupervised learning algorithm](https://nlp.stanford.edu/projects/glove/).
+The GloVe dataset consists of a set of pre-trained word vectors using the famous [GloVe unsupervised learning algorithm](https://github.com/stanfordnlp/glove).
 You can use it to check out CedarDB's vector capabilities.
 
 {{< callout type="info" >}}
@@ -34,14 +34,14 @@ cedar -0.035741 0.30627 -0.89386 -0.42192 0.4423 -0.0031244 0.1343 -0.1627 -0.56
 
 ### Obtain the data
 
-You can download the dataset from the [GloVe project website](https://nlp.stanford.edu/projects/glove/).
+You can download the dataset from the [GloVe project website](https://github.com/stanfordnlp/glove).
 There are multiple versions with differing training sets and vectors of different dimensionalities.
 Let's choose the biggest dataset "Common Crawl (840B tokens, 2.2M vocab, cased, 300d vectors)".
 
 To obtain the data simply run
 
 ```shell
-wget https://nlp.stanford.edu/data/glove.840B.300d.zip
+wget https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip
 unzip glove.840B.300d.zip
 ```
 
