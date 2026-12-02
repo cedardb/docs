@@ -1,5 +1,92 @@
 [
 	{
+		"version": "v2026-12-02",
+		"date": "2026-12-02",
+		"breaksdb": false,
+		"notes": [
+			{
+				"type": "perf",
+				"note": "Improve vectorised string search for patterns up to 12 characters."
+			},
+			{
+				"type": "perf",
+				"note": "CedarDB now recovers significantly faster from a crash where a large transaction was in progress."
+			},
+			{
+				"type": "perf",
+				"note": "Improve estimates for expressions containing query parameters."
+			},
+			{
+				"type": "pg",
+				"note": "Casts from strings to unsupported postgres types don't fail anymore: <tt>SELECT 'trigger'::regtype</tt> now works."
+			},
+			{
+				"type": "fix",
+				"note": "Fix wrong results on AArch64 platforms for range and comparison filters on compressed data, and <tt>IS DISTINCT FROM</tt> on nullable columns."
+			},
+			{
+				"type": "fix",
+				"note": "Fix zlib CVE-2026-85091."
+			},
+			{
+				"type": "fix",
+				"note": "Fix zstd CVE-2026-124851."
+			},
+			{
+				"type": "fix",
+				"note": "Update Time Zone Database to 2026f."
+			},
+			{
+				"type": "fix",
+				"note": "Fix an assertion for certain <tt>OR</tt> derived predicates."
+			},
+			{
+				"type": "fix",
+				"note": "Fix an assertion error for certain recursive queries."
+			},
+			{
+				"type": "fix",
+				"note": "Fix lateral <tt>generate_series()</tt> with dynamic steps."
+			},
+			{
+				"type": "fix",
+				"note": "Fix several edge cases around dependency and index maintenance in parallel DDL statements."
+			},
+			{
+				"type": "fix",
+				"note": "<tt>IS NULL</tt> filters incorrectly returned true for ALP compressed -infinity float values."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a crash for <tt>array_agg()</tt> in correlated subqueries."
+			},
+			{
+				"type": "fix",
+				"note": "Fix <tt>json_agg_strict()</tt> with only <tt>NULL</tt> inputs."
+			},
+			{
+				"type": "fix",
+				"note": "Fix incorrect results for certain <tt>GROUP BYs</tt> after <tt>OUTER JOINs</tt>."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a crash for wrongly specified <tt>INTO</tt> clauses."
+			},
+			{
+				"type": "fix",
+				"note": "Fix an assertion when optimizing degenerated always-false <tt>JOIN</tt> conditions."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a crash when re-executing <tt>PREPARE</tt> statements in the extended query protocol."
+			},
+			{
+				"type": "fix",
+				"note": "Parse S3 object key for remote tables."
+			}
+		]
+	},
+	{
 		"version": "v2026-11-18",
 		"date": "2026-11-18",
 		"breaksdb": false,
