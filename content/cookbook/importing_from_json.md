@@ -41,13 +41,8 @@ select star->>'name' as name from stars_json where star->>'gender' = 'F';
 ```
 
 CedarDB supports the [PostgreSQL syntax](https://www.postgresql.org/docs/current/functions-json.html) for JSON attribute
-access with `->` and text with `->>`.
+access with `->` and text with `->>`, and for nested paths with `#>` and `#>>`.
 Additionally, the `json_array_elements()` function to transforms JSON arrays to SQL tables.
-
-{{< callout type="info" >}}
-Support for path expressions (the `#>` operator) and [SQL/JSON path expressions](https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-SQLJSON-PATH)
-is planned for a future CedarDB release.
-{{< /callout >}}
 
 ## Relationalize JSON
 
@@ -72,5 +67,5 @@ create table stars (
 );
 
 insert into stars(name, wikiLink, gender, birthdate) 
-    select star->>'title', star->>'wikiLink', star->>'gender', star->>'birthdate' from stars_json;
+    select star->>'name', star->>'wikiLink', star->>'gender', star->>'birthdate' from stars_json;
 ```
