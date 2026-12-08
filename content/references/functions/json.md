@@ -263,7 +263,7 @@ Build JSON values from SQL values:
 |--------------------------------------------------------|-------------------------------------------------------------|--------------------------|
 | `json_build_object(k1, v1, ...)`, `jsonb_build_object` | Object from alternating keys and values.                    | `{"a" : 1}`              |
 | `json_build_array(v1, ...)`, `jsonb_build_array`       | Array from the arguments.                                   | `[1, "a"]`               |
-| `to_json(value)`                                       | JSON representation of any SQL value.                       | `"x"`                    |
+| `to_json(value)`, `to_jsonb(value)`                    | JSON representation of scalar and array SQL value.          | `"x"`                    |
 | `row_to_json(record)`                                  | Object with one key per column of a row.                    | `{"f1" : 1, "f2" : "a"}` |
 | `array_to_json(array)`                                 | JSON array from an SQL array.                               | `[1,2]`                  |
 | `json_agg(value)`                                      | Aggregate: JSON array of all input values, including nulls. | `[1, null, 3]`           |
@@ -304,5 +304,5 @@ SELECT json_arrayagg(species ORDER BY species) FROM trees;
 - `->` and `->>` with a negative array index return `null` instead of counting from the end of the array. Use `#>` or `#>>` with a negative index in the path, e.g., `data #> '{friends,-1}'`.
 - `json_arrayagg` names its result column `?column?` instead of `json_arrayagg`.
 - `jsonb` subscripting, e.g., `data['name']`, is not supported. Use `->` and `->>`.
-- Not supported: `to_jsonb`, `jsonb_agg`, `json_object_agg`, `jsonb_object_agg`, `json_object`, `jsonb_object`, `json_each` and `jsonb_each` (also `_text`), `json_object_keys`, `jsonb_object_keys`, `json_array_elements_text`, `jsonb_array_elements_text`, `json_typeof`, `jsonb_typeof`, `jsonb_set`, `jsonb_set_lax`, `jsonb_insert`, `json_strip_nulls`, `jsonb_strip_nulls`, `jsonb_pretty`, the `json_populate_record` and `json_to_record` families, and the `jsonb_path_*` functions.
-- Of the SQL/JSON constructors and functions, only `JSON_ARRAYAGG` is supported. `JSON_ARRAY`, `JSON_OBJECT`, `JSON_OBJECTAGG`, `IS JSON`, `JSON_QUERY`, `JSON_VALUE`, `JSON_EXISTS`, `JSON_SCALAR`, `JSON_SERIALIZE`, and `JSON_TABLE` are not supported.
+- Not supported: `jsonb_agg`, `json_object_agg`, `jsonb_object_agg`, `json_object`, `jsonb_object`, `json_each` and `jsonb_each` (also `_text`), `json_object_keys`, `jsonb_object_keys`, `json_array_elements_text`, `jsonb_array_elements_text`, `json_typeof`, `jsonb_typeof`, `jsonb_set`, `jsonb_set_lax`, `jsonb_insert`, `json_strip_nulls`, `jsonb_strip_nulls`, `jsonb_pretty`, the `json_populate_record` and `json_to_record` families, and the `jsonb_path_*` functions.
+- Of the SQL/JSON constructors and functions, only `JSON_ARRAYAGG` and `JSON_VALUE` are supported. `JSON_ARRAY`, `JSON_OBJECT`, `JSON_OBJECTAGG`, `IS JSON`, `JSON_QUERY`, `JSON_EXISTS`, `JSON_SCALAR`, `JSON_SERIALIZE`, and `JSON_TABLE` are not supported.

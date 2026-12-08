@@ -747,7 +747,7 @@ the [system table compatibility](../system_table) page.
 | @?                        | No                |                                                                |
 | @@                        | No                |                                                                |
 | to_json                   | Yes               |                                                                |
-| to_jsonb                  | No                |                                                                |
+| to_jsonb                  | Yes               |                                                                |
 | array_to_json             | Yes               |                                                                |
 | json_array                | No                |                                                                |
 | row_to_json               | Partial           | [Documentation](/docs/references/functions/json/#construction) |
