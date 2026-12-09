@@ -1,6 +1,8 @@
 ---
 title: "CedarDB Releases"
 linkTitle: "Releases"
+# only list h2/h3 (current release, year groups) in the TOC, not each old version
+toc_max_level: 3
 ---
 
 ## Current Release
@@ -28,8 +30,8 @@ In case of legacy systems (<22.04), please use the docker container as explained
 |:-------------------|:-------------------------------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------:|
 | current            | <a href="https://download.cedardb.com/latest/cedar-current-amd64.tar.xz">cedar-current-amd64.tar.xz</a> | <a href="https://download.cedardb.com/latest/cedar-current-arm64.tar.xz">cedar-current-arm64.tar.xz</a> |
 
-{{< releasenotes current="true" >}}
+{{% releasenotes current="true" %}}
 
 ## Older Versions
 
-{{< releasenotes current="false" >}}
+{{% releasenotes current="false" %}}

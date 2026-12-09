@@ -250,6 +250,7 @@
       {{- range . }}
         {{- with .Headings }}
           {{- range . -}}
+            {{- if le .Level ($page.Params.toc_max_level | default 6) }}
             <li>
               <a
                 href="#{{ anchorize .ID }}"
@@ -258,6 +259,7 @@
                 {{- .Title | safeHTML | plainify | htmlUnescape -}}
               </a>
             </li>
+            {{- end }}
           {{ end -}}
         {{ end -}}
       {{ end -}}
