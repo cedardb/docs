@@ -47,3 +47,65 @@
         });
     });
 </script>
+
+<!-- kapa.ai "Ask AI" widget, themed with the tokens from scss/common/_variables.scss.
+     Docs: https://docs.kapa.ai/integrations/website-widget/configuration -->
+<script>
+  // kapa preinit: queues window.Kapa(...) calls (e.g. event handlers in main.js) until the widget loads
+  (function () { let k = window.Kapa; if (!k) { let i = function () { i.c(arguments); }; i.q = []; i.c = function (args) { i.q.push(args); }; window.Kapa = i; } })();
+  // forward Ask AI widget events to PostHog (loaded in baseof.html)
+  window.Kapa('onModalOpen', function (e) { window.posthog && posthog.capture('ask_ai_open', { mode: e.mode }); });
+  window.Kapa('onAskAIQuerySubmit', function () { window.posthog && posthog.capture('ask_ai_question_submit'); });
+</script>
+<script
+  async
+  src="https://widget.kapa.ai/kapa-widget.bundle.js"
+  data-website-id="d4678854-0f88-4d0b-87e4-3970fee3962c"
+  data-project-name="CedarDB"
+  data-project-logo="/docs/favicon.svg"
+  data-project-color="#fb773e"
+  data-user-analytics-cookie-enabled="false"
+  data-chat-disclaimer="Answers are AI-generated and may be inaccurate. Your questions are processed by our provider kapa.ai, so please don't enter personal or confidential information. See our [privacy policy](https://cedardb.com/privacy-policy/)."
+
+  data-font-family="Inter, sans-serif"
+  data-surface-color="#f4f4f4"
+  data-surface-elevated-color="#ffffff"
+  data-surface-hover-color="#e9eaea"
+  data-text-color="#0d222d"
+  data-text-muted-color="#536269"
+  data-border-color="#dddfe0"
+  data-anchor-color="#853e21"
+
+  data-launcher-button-text="Ask AI"
+  data-launcher-button-image-width="24"
+  data-launcher-button-image-height="24"
+  data-launcher-button-background-color="#0d222d"
+  data-launcher-button-hover-background-color="#0d222dd3"
+  data-launcher-button-color="#f4f4f4"
+  data-launcher-button-label-color="#f4f4f4"
+  data-launcher-button-label-font-family="Sora, sans-serif"
+  data-launcher-button-border="1px solid #0d222d"
+  data-launcher-button-border-radius="0"
+  data-launcher-button-width="72px"
+  data-launcher-button-height="72px"
+  data-launcher-button-box-shadow="0 0.5rem 2.5rem rgb(13 34 45 / 8%)"
+  data-launcher-button-hover-animation-enabled="false"
+  data-color-scheme-selector=".dark"
+  data-launcher-button-background-color-dark="#f4f4f4"
+  data-launcher-button-hover-background-color-dark="#e9eaea"
+  data-launcher-button-color-dark="#0d222d"
+  data-launcher-button-label-color-dark="#0d222d"
+  data-launcher-button-border-dark="1px solid #f4f4f4"
+
+  data-modal-title="Ask about CedarDB"
+  data-modal-title-font-family="Sora, sans-serif"
+  data-modal-content-border-radius="0"
+  data-modal-header-border-bottom="1px solid #dddfe0"
+  data-query-input-border-radius="0"
+  data-submit-button-border-radius="0"
+  data-submit-button-color="#000000"
+  data-example-question-button-border-radius="0"
+  data-conversation-button-border-radius="0"
+  data-answer-cta-button-border-radius="0"
+  data-search-result-border-radius="0"
+></script>
