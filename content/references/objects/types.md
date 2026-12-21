@@ -153,6 +153,5 @@ Check privileges with `pg_type.typacl`, `aclexplode(typacl)`, or `has_type_privi
 - Domains (`CREATE DOMAIN`, `ALTER DOMAIN`, `DROP DOMAIN`) are not supported.
 - `ALTER TYPE ... ADD VALUE` does not support `BEFORE`, and `AFTER` only with the last label. New labels always sort last.
 - `ALTER TYPE ... RENAME VALUE` is not supported.
-- `COMMENT ON TYPE` is not supported.
 - `GRANT` and `REVOKE` on built-in types, e.g., `GRANT USAGE ON TYPE integer`, are not supported.
 - In addition to PostgreSQL, CedarDB supports `CREATE TYPE IF NOT EXISTS`.

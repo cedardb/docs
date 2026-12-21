@@ -74,7 +74,7 @@ Any role can call these functions, also to check the privileges of other roles. 
 | `pg_get_serial_sequence(table, column)`                                                     | The sequence of a `serial` or identity column.                |
 | `pg_get_userbyid(role_oid)`                                                                 | The name of a role.                                           |
 | `to_regtype(text)`                                                                          | The OID of a type, or null if it doesn't exist.               |
-| `obj_description`, `col_description`, `shobj_description`                                   | Always null, because CedarDB does not support comments.       |
+| `obj_description`, `col_description`, `shobj_description`                                   | The comment of an object or column, as set by `COMMENT ON`.   |
 
 ## PostgreSQL Differences
 

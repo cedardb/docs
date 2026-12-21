@@ -188,4 +188,3 @@ For the full `GRANT` and `REVOKE` syntax, see [Roles](/docs/references/objects/r
 * Per-role defaults for a single database (`ALTER ROLE ... IN DATABASE ... SET`) are not supported.
 * `DROP DATABASE` does not support `WITH (FORCE)`.
 * `CREATE DATABASE` and `DROP DATABASE` are allowed inside a transaction block. A `ROLLBACK` undoes them.
-* `COMMENT ON DATABASE` is not supported.

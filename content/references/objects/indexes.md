@@ -201,4 +201,3 @@ Privileges on the table do not allow dropping its indexes.
 - `NULLS NOT DISTINCT` is not supported.
 - `DROP INDEX` on the index of a primary key or unique constraint drops the constraint instead of failing.
 - CedarDB creates an index for every foreign key, and `DROP INDEX` on it drops the foreign key constraint.
-- `COMMENT ON INDEX` is not supported.
