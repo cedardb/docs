@@ -1,5 +1,196 @@
 [
 	{
+		"version": "v2026-12-21",
+		"date": "2026-12-21",
+		"breaksdb": false,
+		"notes": [
+			{
+				"type": "feat",
+				"note": "<tt>CREATE FUNCTION</tt> now accepts Postgres's SQL-standard bodies (<tt>RETURN expr</tt> and <tt>BEGIN ATOMIC ... END</tt>), and <tt>pg_get_function_sqlbody(oid)</tt>, <tt>pg_proc.prosqlbody</tt> and <tt>pg_get_functiondef(oid)</tt> show them."
+			},
+			{
+				"type": "feat",
+				"note": "SQL function bodies can refer to arguments by position (<tt>$1</tt>, <tt>$2</tt>, \u2026), including subscripts like <tt>$1[1]</tt> and <tt>$1[2:3]</tt>, which now also work in prepared statements."
+			},
+			{
+				"type": "feat",
+				"note": "Support <tt>GROUP BY DISTINCT</tt>."
+			},
+			{
+				"type": "feat",
+				"note": "Support <tt>ORDINALITY</tt> for aclexplode."
+			},
+			{
+				"type": "feat",
+				"note": "Enable faster short-running queries on AArch64 platforms through a new direct-emit backend."
+			},
+			{
+				"type": "feat",
+				"note": "SQL functions and procedures (<tt>LANGUAGE sql</tt>) can now contain several statements, modify data with <tt>INSERT</tt>, <tt>UPDATE</tt> and <tt>DELETE</tt>, and call themselves recursively, in both the quoted (<tt>AS $$ \u2026 $$</tt>) and the SQL-standard (<tt>BEGIN ATOMIC \u2026 END</tt>) form."
+			},
+			{
+				"type": "feat",
+				"note": "Add support for <tt>REINDEX</tt>."
+			},
+			{
+				"type": "feat",
+				"note": "SQL functions can now return a set of scalar values with <tt>RETURNS SETOF &lt;type&gt;</tt>."
+			},
+			{
+				"type": "perf",
+				"note": "Improve performance of substring (single and multiple character) search (e.g. for <tt>LIKE</tt> predicates) on AArch64 platforms."
+			},
+			{
+				"type": "perf",
+				"note": "Significantly reduce the WAL volume written by the database."
+			},
+			{
+				"type": "pg",
+				"note": "SQL functions returning <tt>void</tt> can now have an empty body, for example <tt>AS ''</tt> or <tt>BEGIN ATOMIC END</tt>, as in PostgreSQL."
+			},
+			{
+				"type": "pg",
+				"note": "Make newly created columns with <tt>IDENTITY</tt> implicitly non-nullable. Existing columns can be manually changed to PostgreSQL expected nullability with <tt>ALTER TABLE ... ALTER COLUMN ... SET NOT NULL</tt> if desired."
+			},
+			{
+				"type": "pg",
+				"note": "Support executing more set-returning functions in lockstep in select lists."
+			},
+			{
+				"type": "pg",
+				"note": "SQL functions support one <tt>OUT</tt> or <tt>INOUT</tt> parameter, which sets the result type when there's no <tt>RETURNS</tt> clause."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a crash for certain complex <tt>LIMIT</tt> clauses."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a crash when multiple queries in parallel use a system view for the first time after a database restart."
+			},
+			{
+				"type": "fix",
+				"note": "Ignore <tt>NULL</tt> values in grouped <tt>any_value</tt> aggregates."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a panic when the rollback of a transaction could not allocate memory for its modified data."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a rare crash when executing index joins in parallel."
+			},
+			{
+				"type": "fix",
+				"note": "Fix <tt>GROUP BY</tt> incorrectly merging groups that differ in a dependent expression."
+			},
+			{
+				"type": "fix",
+				"note": "Fix outer group joins with non-null-ignoring aggregate functions like <tt>array_agg</tt>."
+			},
+			{
+				"type": "fix",
+				"note": "Fix an assertion for <tt>sum()</tt> over constant vector values."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a crash with 65 to 127 joins."
+			},
+			{
+				"type": "fix",
+				"note": "Fix <tt>NaN</tt> values passing neon float range filters with an exclusive upper bound on AArch64."
+			},
+			{
+				"type": "fix",
+				"note": "Fix edge cases in <tt>to_char</tt> timestamp output around year 0 and years &gt;= 1000."
+			},
+			{
+				"type": "fix",
+				"note": "Allow non-text format arguments in <tt>to_char</tt> and correctly return <tt>NULL</tt> for empty format strings."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a system panic when index maintenance triggers runs OOM."
+			},
+			{
+				"type": "fix",
+				"note": "Fix comparing text and char columns with trailing whitespace in joins."
+			},
+			{
+				"type": "fix",
+				"note": "Fix recovery after crashing after a new table partition was added but before its root page was allocated."
+			},
+			{
+				"type": "fix",
+				"note": "Fix assertion failure in transitive equality propagation of parameters,"
+			},
+			{
+				"type": "fix",
+				"note": "Fix some cases where strings with <tt>COLLATE</tt> were not sorted correctly."
+			},
+			{
+				"type": "fix",
+				"note": "Fix an assertion when casting <tt>JSONB</tt> values to bool."
+			},
+			{
+				"type": "fix",
+				"note": "Fix panics caused by high buffer pressure during a system transaction."
+			},
+			{
+				"type": "fix",
+				"note": "Fix a crash when optimizing empty-prefix predicates."
+			},
+			{
+				"type": "fix",
+				"note": "<tt>pg_proc</tt> and <tt>pg_get_function_arguments</tt> now report parameter modes and argument counts correctly for functions with <tt>OUT</tt> or <tt>INOUT</tt> parameters."
+			},
+			{
+				"type": "fix",
+				"note": "Fix incorrect results for complex joins with mismatched types in the join condition."
+			},
+			{
+				"type": "fix",
+				"note": "Close several compatibility gaps in the output and input of schema-qualified catalog objects."
+			},
+			{
+				"type": "fix",
+				"note": "Fix <tt>extract(year from date) = &lt;year offset&gt;</tt> restrictions for BC dates."
+			},
+			{
+				"type": "fix",
+				"note": "Fix precision loss in date = timestamp joins that led to incorrect join results."
+			},
+			{
+				"type": "fix",
+				"note": "Fix an issue where CedarDB consumed too much memory and returned wrong results when evaluating recursive CTEs in memory-constrained setups."
+			},
+			{
+				"type": "fix",
+				"note": "Fix wrong results of large, non-constant <tt>WHERE x IN ($1, ..., $XXXX)</tt> predicates on AArch64."
+			},
+			{
+				"type": "fix",
+				"note": "Match functions by their full argument list in <tt>regproc</tt> casts, even if only one function with that name exists."
+			},
+			{
+				"type": "fix",
+				"note": "Ignore precision and scale of numerics for function overload resolution."
+			},
+			{
+				"type": "fix",
+				"note": "Allow overloading functions with different enum type arguments."
+			},
+			{
+				"type": "fix",
+				"note": "Fix crashes related to aggregations over string-like data (arrays, json, strings) when spooling."
+			},
+			{
+				"type": "fix",
+				"note": "Support the alternative PostgreSQL array syntax <tt>_TYPENAME</tt> consistently in queries and regtype input."
+			}
+		]
+	},
+	{
 		"version": "v2026-12-02",
 		"date": "2026-12-02",
 		"breaksdb": false,
