@@ -168,7 +168,7 @@ the [system table compatibility](../system_table) page.
 | ANALYZE                         | Yes               | [Documentation](/docs/references/utility/analyze/)                                                                           |
 | VACUUM                          | Yes               |                                                                                                                              |
 | CHECKPOINT                      | No                |                                                                                                                              |
-| COMMENT ON                      | No                |                                                                                                                              |
+| COMMENT ON                      | Yes               |                                                                                                                              |
 | Advisory Locks                  | Yes               | [Documentation](/docs/references/functions/system/#advisory-locks)                                                           |
 | ALTER SYSTEM                    | Yes               | [Documentation](/docs/references/sessions/altersystem/)                                                                      |
 

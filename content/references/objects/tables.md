@@ -703,4 +703,4 @@ Privileges on individual columns, such as `GRANT SELECT (species) ON trees`, are
   PostgreSQL only requires `SELECT` on the columns that `RETURNING` references.
 * Foreign keys between temporary and permanent tables are not supported. PostgreSQL allows a temporary table to reference a permanent table.
 * Temporary tables of other sessions do not appear in `pg_class`.
-* Column privileges, `COMMENT ON TABLE`, and `COMMENT ON COLUMN` are not supported.
+* Column privileges are not supported.

@@ -211,4 +211,3 @@ GRANT SELECT ON public_trees TO visitor;
   You also cannot rename or move a view that other views read from.
 - CedarDB ignores `ORDER BY` in the query of a view unless the query also has a `LIMIT`.
 - `ALTER VIEW` does not support `RENAME COLUMN`, `ALTER COLUMN ... SET DEFAULT`, or `SET`/`RESET` of options.
-- `COMMENT ON VIEW` is not supported.

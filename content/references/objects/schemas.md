@@ -197,4 +197,3 @@ For the full `GRANT` and `REVOKE` syntax, see [Roles](/docs/references/objects/r
 
 * `CREATE SCHEMA` does not support schema elements, such as `CREATE SCHEMA s CREATE TABLE ...`. Create the objects with separate statements.
 * `CREATE SCHEMA AUTHORIZATION <role>` without a schema name is not supported. Specify the schema name.
-* `COMMENT ON SCHEMA` is not supported.

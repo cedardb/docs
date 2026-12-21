@@ -266,4 +266,3 @@ Without `SECURITY DEFINER`, the function runs with the privileges of the caller,
 - `CREATE OR REPLACE FUNCTION` can change the return type, rename parameters, remove defaults, and replace a procedure with a function.
 - Calling a function with an untyped `NULL` literal fails with `unknown function or overload`. Cast the literal, e.g., `NULL::int`. String literals are only matched to `text` parameters. Cast them for other types, e.g., `'2024-05-01'::date`.
 - Renaming a function, or moving it to another schema, fails while a view uses it.
-- `COMMENT ON FUNCTION` is not supported.

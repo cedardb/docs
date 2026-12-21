@@ -256,4 +256,3 @@ Check privileges with `has_sequence_privilege()`.
 * The `USAGE` privilege also allows `SELECT ... FROM <sequence>`. PostgreSQL requires `SELECT` for this.
 * `GRANT ALL ON TABLE <sequence>` and `REVOKE ALL ON TABLE <sequence>` fail with `invalid privilege type`. Use `ON SEQUENCE`. `GRANT INSERT ON TABLE <sequence>` and other table-only privileges fail instead of only raising a warning.
 * `ALTER TABLE` cannot be used on sequences. Use `ALTER SEQUENCE`.
-* `COMMENT ON SEQUENCE` is not supported.

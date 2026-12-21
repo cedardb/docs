@@ -595,7 +595,6 @@ GRANT pg_read_all_data TO auditor;
 * `SHOW role` and `SHOW session_authorization` are not yet supported. Use `current_user` and `session_user`.
 * CedarDB enforces password complexity requirements for plaintext passwords.
 * `ALTER ROLE ... RENAME TO` can safely rename the current user and the session user. PostgreSQL rejects this with `session user cannot be renamed`.
-* `COMMENT ON ROLE` is not supported.
 * Column privileges, such as `GRANT SELECT (species) ON trees`, are not supported.
 * The privileges of system objects cannot be changed: `GRANT` and `REVOKE` on system tables such as `pg_class`, on built-in functions and types, and on the schemas `pg_catalog` and `information_schema` fail.
 * `has_table_privilege` with a sequence name fails with `table ... does not exist`. Use `has_sequence_privilege`, or pass the sequence to `has_table_privilege` as `regclass`, e.g., `'seedling_ids'::regclass`.
