@@ -26,7 +26,7 @@ CedarDB uses [snapshot isolation](https://en.wikipedia.org/wiki/Snapshot_isolati
 A transaction reads a consistent snapshot of the latest committed database state, taken when the transaction starts, and is isolated from other concurrent transactions.
 Dirty reads, non-repeatable reads, and phantom reads cannot occur:
 changes of other transactions only become visible to transactions that start after these changes have been committed.
-In contrast to PostgreSQL, the snapshots also provide a consistent view of all previously committed transactions.
+In contrast to PostgreSQL's default isolation level [`READ COMMITTED`](https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED), the snapshot provides a stable view of the database for the entire transaction.
 CedarDB implements this with an in-memory optimized multi-version concurrency control (MVCC) scheme
 [[1](https://db.in.tum.de/~freitag/papers/p2797-freitag.pdf), [2](https://db.in.tum.de/~muehlbau/papers/mvcc.pdf)].
 
