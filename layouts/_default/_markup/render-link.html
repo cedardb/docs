@@ -37,7 +37,9 @@
 
   {{- else -}}
     {{- with $u.Fragment -}}
-      {{- if not ($.PageInner.Fragments.Identifiers.Contains .) -}}
+      {{- /* markdownify (e.g. inside the tabs shortcode) renders in the context of the home page,
+             so the page the link is really on is unknown. Skip the check in that case. */}}
+      {{- if not (or $.PageInner.IsHome ($.PageInner.Fragments.Identifiers.Contains .)) -}}
         {{- warnf "Broken same-page anchor '#%s' in %s" . $.PageInner.File.Path -}}
       {{- end -}}
     {{- end -}}

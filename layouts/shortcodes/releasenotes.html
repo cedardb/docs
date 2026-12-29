@@ -1,4 +1,4 @@
-{{$releasenotes := .Site.Data.releasenotes}}
+{{$releasenotes := hugo.Data.releasenotes}}
 {{ range $index, $element := (sort (sort $releasenotes "date" "desc") "Foundational" "desc") }}
 {{ if or (and (eq 0 $index) (eq ($.Get "current") "true")) (and (ne 0 $index) (ne ($.Get "current") "true")) }}
     <h4>

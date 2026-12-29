@@ -1,5 +1,5 @@
 baseURL: https://cedardb.com/docs/
-languageCode: en-us
+locale: en-us
 title: CedarDB Documentation
 theme: hextra
 
